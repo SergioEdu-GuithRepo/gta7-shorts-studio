@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GTA7 Shorts Studio — Authorization Callback</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #0d0c18;
+        color: #f3f0ff;
+        font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+        padding: 24px;
+      }
+      .card {
+        max-width: 460px;
+        background: #171528;
+        border: 1px solid rgba(168, 85, 247, 0.35);
+        border-radius: 18px;
+        padding: 28px;
+        text-align: center;
+      }
+      h1 { font-size: 1.2rem; margin: 0 0 10px; }
+      p { color: #b8b3d6; font-size: 0.92rem; line-height: 1.5; margin: 0 0 16px; }
+      a { color: #22d3ee; text-decoration: none; }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1>GTA7 Shorts Studio — TikTok Callback</h1>
+      <p id="status">Completing authorization with your local Shorts Studio desktop app...</p>
+      <p><a href="./index.html">Back to GTA7 Shorts Studio</a></p>
+    </main>
+    <script>
+      (function () {
+        var qs = window.location.search;
+        if (qs && (qs.indexOf("code=") !== -1 || qs.indexOf("error=") !== -1)) {
+          window.location.replace("http://127.0.0.1:8765/api/tiktok/callback" + qs);
+        } else {
+          document.getElementById("status").textContent =
+            "OAuth redirect endpoint for GTA7 Shorts Studio. Start sign-in from the desktop app.";
+        }
+      })();
+    </script>
+  </body>
+</html>
